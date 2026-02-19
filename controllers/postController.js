@@ -2,7 +2,21 @@ const listPosts = require("../data/posts");
 
 const { connect } = require("../routes/routesPost");
 
+//IMPORT ORA IL DB
+const connection = require("../data/db");
+
 function index(req, res) {
+  //dichiarazione const che sarà un comando di sql
+  const sql = "SELECT * FROM posts";
+  //proviamo
+  connection.query(sql, (err, results) => {
+    if (err) return res.status(500).json({ error: "Database query failed" });
+    res.json(results);
+  });
+
+  /*
+
+  XCOMMENTO LA VECCHIA LOGICA PER VEDERE SE FUNZIOAN IL DB
   //per la query ho creato un nuovo array con let che possa essere messo in comparazione con l'array di obj originali
   let filteredPosts = listPosts;
   //per non ripetere req.query.tag e le altre cose ho salvato tutto in una const
@@ -23,7 +37,7 @@ function index(req, res) {
       return normalizedTags.includes(tag);
     });
   }
-  res.json(filteredPosts);
+  res.json(filteredPosts);*/
 }
 
 function show(req, res) {
